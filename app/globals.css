@@ -107,7 +107,7 @@ a {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   height: var(--header);
   display: flex;
   align-items: center;
@@ -118,6 +118,12 @@ a {
 .site-header.is-stuck {
   background: rgba(7, 16, 28, 0.78);
   backdrop-filter: blur(18px);
+  border-bottom-color: var(--line);
+}
+
+.site-header.is-open {
+  background: #07101c;
+  backdrop-filter: none;
   border-bottom-color: var(--line);
 }
 
@@ -834,13 +840,18 @@ h2 {
   }
 
   .mobile-nav {
-    display: grid;
-    gap: 0.4rem;
+    display: flex;
+    flex-direction: column;
     position: fixed;
-    inset: var(--header) 0 0 0;
-    background: var(--paper);
-    z-index: 39;
-    padding: 1.5rem 1.25rem 2rem;
+    top: var(--header);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 0.5rem 1.25rem 2rem;
+    background: #07101c;
+    overflow: auto;
   }
 
   .mobile-nav a {
@@ -848,8 +859,9 @@ h2 {
     font-family: var(--font-display), Georgia, serif;
     font-size: 2.4rem;
     letter-spacing: -0.04em;
-    padding: 0.35rem 0;
+    padding: 0.85rem 0;
     border-bottom: 1px solid var(--line);
+    background: #07101c;
   }
 
   .mobile-nav[hidden] {

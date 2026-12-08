@@ -33,7 +33,8 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={`site-header${stuck ? " is-stuck" : ""}`}>
+    <>
+    <header className={`site-header${stuck ? " is-stuck" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
           <span className="mark" aria-hidden="true">
@@ -72,16 +73,17 @@ export function SiteHeader() {
           )}
         </button>
       </div>
-      <nav id="mobile-nav" className="mobile-nav" hidden={!open} aria-label="Mobile">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
-          </a>
-        ))}
-        <a href="mailto:asiselad12@gmail.com" onClick={() => setOpen(false)}>
-          Email
-        </a>
-      </nav>
     </header>
+    <nav id="mobile-nav" className="mobile-nav" hidden={!open} aria-label="Mobile">
+      {links.map((link) => (
+        <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          {link.label}
+        </a>
+      ))}
+      <a href="mailto:asiselad12@gmail.com" onClick={() => setOpen(false)}>
+        Email
+      </a>
+    </nav>
+    </>
   );
 }
